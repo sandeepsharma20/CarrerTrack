@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerTrack | Register</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-body">
+
+    <div class="login-container">
+
+        <div class="login-logo">CareerTrack</div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Start tracking your job applications.
+        </p>
+
+        <form id="registerForm">
+
+            <label>Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Enter email"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                required
+            >
+
+            <button type="submit" class="primary-btn">
+                Create Account
+            </button>
+
+            <p id="registerError" class="error-message"></p>
+
+        </form>
+
+        <p class="footer-text">
+            Already have an account?
+            <a href="{{ url_for('ui.login_page') }}">Login</a>
+        </p>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

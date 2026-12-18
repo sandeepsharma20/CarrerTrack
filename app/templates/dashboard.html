@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerTrack Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>CareerTrack</h2>
+
+        <nav>
+            <a href="/ui/dashboard" class="active">Dashboard</a>
+            <a href="#applications">Applications</a>
+            <a href="#analytics">Analytics</a>
+        </nav>
+
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your career overview.</p>
+            </div>
+
+            <button onclick="openJobForm()" class="primary-btn">
+                + Add Application
+            </button>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Applications</p>
+                <h2 id="totalApplications">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Applied</p>
+                <h2 id="appliedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Interviews</p>
+                <h2 id="interviewCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Offers</p>
+                <h2 id="offerCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Rejected</p>
+                <h2 id="rejectedCount">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="analytics-grid" id="analytics">
+
+            <div class="panel">
+
+                <h3>Application Performance</h3>
+
+                <div class="rate-row">
+                    <span>Interview Rate</span>
+                    <strong id="interviewRate">0%</strong>
+                </div>
+
+                <div class="rate-row">
+                    <span>Offer Rate</span>
+                    <strong id="offerRate">0%</strong>
+                </div>
+
+                <div class="rate-row">
+                    <span>Rejection Rate</span>
+                    <strong id="rejectionRate">0%</strong>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Application Status</h3>
+
+                <div id="statusChart"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD JOB FORM -->
+        <section class="panel form-panel" id="jobFormPanel" hidden>
+
+            <h3>Add Job Application</h3>
+
+            <form id="jobForm">
+
+                <input
+                    type="text"
+                    id="company"
+                    placeholder="Company name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="position"
+                    placeholder="Job position"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Location"
+                >
+
+                <input
+                    type="number"
+                    id="salary"
+                    placeholder="Expected salary"
+                    min="0"
+                >
+
+                <select id="status">
+                    <option>Applied</option>
+                    <option>Interview</option>
+                    <option>Offer</option>
+                    <option>Rejected</option>
+                    <option>Withdrawn</option>
+                </select>
+
+                <button class="primary-btn" type="submit">
+                    Save Application
+                </button>
+
+                <button type="button" onclick="closeJobForm()">
+                    Cancel
+                </button>
+
+            </form>
+
+            <p id="jobMessage"></p>
+
+        </section>
+
+
+        <!-- APPLICATION TABLE -->
+        <section class="panel" id="applications">
+
+            <div class="table-header">
+
+                <h3>Recent Applications</h3>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search company..."
+                >
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Position</th>
+                            <th>Status</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="jobsTable">
+
+                        <tr>
+                            <td colspan="4">Loading applications...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination">
+
+                <button id="prevPage">Previous</button>
+
+                <span id="pageInfo">Page 1</span>
+
+                <button id="nextPage">Next</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

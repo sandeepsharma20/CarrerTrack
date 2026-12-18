@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerTrack | Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-body">
+
+    <div class="login-container">
+
+        <div class="login-logo">CareerTrack</div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Track your job applications in one place.
+        </p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="primary-btn">
+                Login
+            </button>
+
+            <p id="loginError" class="error-message"></p>
+
+        </form>
+
+        <p class="footer-text">
+            CareerTrack - Manage your career journey.
+        </p>
+        <p class="footer-text">
+    Don't have an account?
+    <a href="{{ url_for('ui.register_page') }}">Create Account</a>
+</p>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
